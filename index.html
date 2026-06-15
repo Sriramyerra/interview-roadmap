@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Interview Prep Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1f2d45;
+    --accent: #3b82f6;
+    --accent2: #8b5cf6;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --heading: #f8fafc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; gap: 8px;
+    overflow-x: auto; padding: 12px 0;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); padding: 6px 14px; border-radius: 20px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 13px;
+    cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--accent); border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1a2e 40%, #111827 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 24px 48px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.12), transparent);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3);
+    color: var(--accent); padding: 4px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px); font-weight: 700;
+    color: var(--heading); line-height: 1.15; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 17px; color: var(--muted); max-width: 560px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+    position: relative;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 32px; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* CONTENT */
+  .content { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header h2 {
+    font-size: 26px; font-weight: 700; color: var(--heading);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-header p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+
+  /* WEEK CARDS */
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .week-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .week-card:nth-child(2) { border-left-color: var(--accent2); }
+  .week-card:nth-child(3) { border-left-color: var(--accent3); }
+  .week-card:nth-child(4) { border-left-color: var(--accent4); }
+  .week-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  .week-card:nth-child(2) .week-title { color: var(--accent2); }
+  .week-card:nth-child(3) .week-title { color: var(--accent3); }
+  .week-card:nth-child(4) .week-title { color: var(--accent4); }
+  .week-card h3 { font-size: 18px; color: var(--heading); margin-bottom: 12px; }
+  .week-card ul { list-style: none; }
+  .week-card ul li { color: var(--muted); font-size: 13.5px; padding: 3px 0; padding-left: 16px; position: relative; }
+  .week-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+  .week-outcome {
+    margin-top: 12px; padding: 10px 12px;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 6px; font-size: 13px; color: var(--accent3);
+  }
+
+  /* TIMETABLE */
+  .timetable-filters {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .filter-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); padding: 5px 14px; border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .day-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+  }
+  .day-header {
+    display: flex; align-items: center; gap: 16px; padding: 14px 20px;
+    cursor: pointer; user-select: none;
+    background: var(--surface2);
+  }
+  .day-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    font-weight: 600; color: var(--accent);
+    background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2);
+    padding: 2px 8px; border-radius: 4px; min-width: 50px; text-align: center;
+  }
+  .day-title { font-weight: 600; color: var(--heading); flex: 1; }
+  .day-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500;
+  }
+  .tag-dsa { background: rgba(59,130,246,0.15); color: var(--accent); }
+  .tag-cs { background: rgba(139,92,246,0.15); color: var(--accent2); }
+  .tag-ml { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .tag-hr { background: rgba(245,158,11,0.15); color: var(--accent4); }
+  .tag-mock { background: rgba(239,68,68,0.15); color: var(--accent5); }
+  .tag-rev { background: rgba(100,116,139,0.15); color: var(--muted); }
+  .day-toggle { color: var(--muted); font-size: 18px; transition: transform 0.2s; }
+  .day-card.open .day-toggle { transform: rotate(180deg); }
+  .day-body { display: none; padding: 0 20px 16px; }
+  .day-card.open .day-body { display: block; }
+  .session-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; margin-top: 12px; }
+  .session {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px;
+  }
+  .session-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .session-title { font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 6px; }
+  .session-desc { font-size: 13px; color: var(--muted); }
+  .session-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 4px; }
+  .checkpoint {
+    background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 8px; padding: 14px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .checkpoint-icon { font-size: 20px; }
+  .checkpoint-text { font-size: 13px; color: var(--text); }
+  .checkpoint-text strong { color: var(--accent); }
+
+  /* QUESTION LISTS */
+  .q-category {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+  }
+  .q-cat-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; cursor: pointer;
+    background: var(--surface2);
+  }
+  .q-cat-header h3 { font-size: 16px; font-weight: 600; color: var(--heading); flex: 1; }
+  .q-count { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .q-body { display: none; padding: 4px 0 8px; }
+  .q-category.open .q-body { display: block; }
+  .q-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 8px 18px; border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .q-item:last-child { border-bottom: none; }
+  .q-item:hover { background: var(--surface2); }
+  .q-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); min-width: 30px; padding-top: 2px; }
+  .q-text { font-size: 14px; color: var(--text); flex: 1; }
+  .diff {
+    font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 8px;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .easy { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .medium { background: rgba(245,158,11,0.15); color: var(--accent4); }
+  .hard { background: rgba(239,68,68,0.15); color: var(--accent5); }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--surface2); padding: 12px 16px;
+    text-align: left; font-size: 12px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 16px; font-size: 13.5px; color: var(--text);
+    border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+
+  /* TRACKER */
+  .tracker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .tracker-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .tracker-week { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+  .tracker-card h3 { font-size: 16px; color: var(--heading); margin-bottom: 12px; }
+  .progress-bar-wrap { margin-bottom: 10px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .progress-bar {
+    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+  .fill-blue { background: var(--accent); }
+  .fill-purple { background: var(--accent2); }
+  .fill-green { background: var(--accent3); }
+  .fill-yellow { background: var(--accent4); }
+  .milestone {
+    margin-top: 12px; padding: 8px 12px;
+    background: rgba(59,130,246,0.08); border-radius: 6px;
+    font-size: 12px; color: var(--accent);
+  }
+
+  /* REVISION */
+  .rev-day {
+    display: grid; grid-template-columns: 120px 1fr; gap: 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+  }
+  .rev-day-num {
+    background: var(--surface2); padding: 20px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+  .rev-day-num span:first-child { font-size: 28px; font-weight: 700; color: var(--accent); }
+  .rev-day-num span:last-child { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .rev-day-content { padding: 16px 20px; }
+  .rev-day-content h3 { font-size: 16px; color: var(--heading); margin-bottom: 8px; }
+  .rev-day-content ul { list-style: none; }
+  .rev-day-content ul li { font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 16px; position: relative; }
+  .rev-day-content ul li::before { content: '✓'; position: absolute; left: 0; color: var(--accent3); font-size: 11px; top: 3px; }
+
+  /* COMPANY PILLS */
+  .company-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .company-tag {
+    font-size: 12px; padding: 4px 12px; border-radius: 12px;
+    border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+  }
+
+  /* MISC */
+  .alert {
+    background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 8px; padding: 14px 18px; margin-bottom: 24px;
+    font-size: 14px; color: var(--accent4);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  h2 .icon { font-size: 22px; }
+
+  @media(max-width:600px){
+    .hero-stats { gap: 24px; }
+    .session-grid { grid-template-columns: 1fr; }
+    .rev-day { grid-template-columns: 1fr; }
+    .rev-day-num { flex-direction: row; gap: 8px; padding: 12px 16px; border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-btn" onclick="showSection('timetable')">30-Day Plan</button>
+    <button class="nav-btn" onclick="showSection('tracker')">Progress Tracker</button>
+    <button class="nav-btn" onclick="showSection('dsa100')">Top 100 DSA</button>
+    <button class="nav-btn" onclick="showSection('cs100')">Top 100 CS</button>
+    <button class="nav-btn" onclick="showSection('ml50')">Top 50 AI/ML</button>
+    <button class="nav-btn" onclick="showSection('revision')">7-Day Revision</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Final-Year CS Student</div>
+  <h1>30-Day <span>Interview Prep</span><br>Roadmap</h1>
+  <p>An intensive, company-focused preparation plan for Software Engineering & AI/ML roles at top product and service companies.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">30</div><div class="stat-label">Days</div></div>
+    <div class="stat"><div class="stat-num">250+</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">18</div><div class="stat-label">DSA Topics</div></div>
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Companies</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ============ OVERVIEW ============ -->
+<div id="overview" class="section active">
+  <div class="section-header">
+    <h2><span class="icon">🗺️</span> 4-Week Battle Plan</h2>
+    <p>Each week is scoped with a clear theme, milestone, and expected outcome — targeted for FAANG, fintech, and service companies.</p>
+  </div>
+
+  <div class="company-tags">
+    <span class="company-tag">Amazon</span><span class="company-tag">Microsoft</span>
+    <span class="company-tag">Google</span><span class="company-tag">Uber</span>
+    <span class="company-tag">Atlassian</span><span class="company-tag">Adobe</span>
+    <span class="company-tag">Goldman Sachs</span><span class="company-tag">JPMorgan</span>
+    <span class="company-tag">UBS</span><span class="company-tag">TCS / Infosys / Wipro</span>
+  </div>
+
+  <div class="week-grid">
+    <div class="week-card">
+      <div class="week-title">Week 1 · Days 1–7</div>
+      <h3>DSA Foundations</h3>
+      <ul>
+        <li>Arrays, Strings, Hashing</li>
+        <li>Two Pointers, Sliding Window</li>
+        <li>Linked Lists, Stacks, Queues</li>
+        <li>OS + OOP concepts</li>
+        <li>30–40 LeetCode problems</li>
+        <li>Daily 2-hr revision</li>
+      </ul>
+      <div class="week-outcome">✅ Checkpoint: Solve 3 Mediums in 90 min</div>
+    </div>
+    <div class="week-card">
+      <div class="week-title">Week 2 · Days 8–14</div>
+      <h3>Core Algorithms</h3>
+      <ul>
+        <li>Recursion, Backtracking</li>
+        <li>Binary Search (all patterns)</li>
+        <li>Trees, BST, Heaps, Tries</li>
+        <li>DBMS + Computer Networks</li>
+        <li>40–50 problems</li>
+        <li>ML Fundamentals (supervised)</li>
+      </ul>
+      <div class="week-outcome">✅ Checkpoint: Complete Trees chapter + mock</div>
+    </div>
+    <div class="week-card">
+      <div class="week-title">Week 3 · Days 15–21</div>
+      <h3>Advanced DSA + AI/ML</h3>
+      <ul>
+        <li>Graphs (BFS/DFS/Dijkstra)</li>
+        <li>Dynamic Programming (all patterns)</li>
+        <li>Greedy, Bit Manipulation</li>
+        <li>Deep Learning, Transformers, LLMs</li>
+        <li>GenAI: RAG, Agents, LangChain</li>
+        <li>Full mock coding contest</li>
+      </ul>
+      <div class="week-outcome">✅ Checkpoint: Solve 2 Hard DPs + AI mock Q&A</div>
+    </div>
+    <div class="week-card">
+      <div class="week-title">Week 4 · Days 22–30</div>
+      <h3>Integration + Mocks</h3>
+      <ul>
+        <li>Full-length mock interviews (×4)</li>
+        <li>HR + Behavioral deep prep</li>
+        <li>Resume, self-intro, STAR stories</li>
+        <li>System Design intro</li>
+        <li>Aptitude: Quant + Logical + Verbal</li>
+        <li>Company-specific problem sets</li>
+      </ul>
+      <div class="week-outcome">✅ Checkpoint: 2 full mock interviews completed</div>
+    </div>
+  </div>
+
+  <div class="alert">
+    <span>⏰</span>
+    <span><strong>Daily Schedule:</strong> Morning (2h DSA theory + problems) → Afternoon (CS subjects + AI/ML) → Evening (Practice problems + implementation) → Night (30-min revision + next-day planning). Aim for 8–10 hrs/day with 20-min breaks every 90 min.</span>
+  </div>
+
+  <div class="section-header" style="margin-top:40px">
+    <h2><span class="icon">📋</span> DSA Topic Breakdown</h2>
+    <p>Priority, problem count, and difficulty distribution for each topic.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Topic</th><th>Priority</th><th>Week</th><th>Easy</th><th>Med</th><th>Hard</th><th>Total</th><th>Key Patterns</th>
+      </tr>
+      <tr><td>Arrays</td><td><span class="diff hard">🔴 Critical</span></td><td>1</td><td>3</td><td>6</td><td>2</td><td>11</td><td>Prefix sum, Kadane's, sorting</td></tr>
+      <tr><td>Strings</td><td><span class="diff hard">🔴 Critical</span></td><td>1</td><td>2</td><td>5</td><td>1</td><td>8</td><td>Anagram, palindrome, KMP</td></tr>
+      <tr><td>Hashing</td><td><span class="diff hard">🔴 Critical</span></td><td>1</td><td>2</td><td>4</td><td>1</td><td>7</td><td>Frequency map, grouping</td></tr>
+      <tr><td>Two Pointers</td><td><span class="diff medium">🟡 High</span></td><td>1</td><td>2</td><td>4</td><td>1</td><td>7</td><td>Converging, fast-slow</td></tr>
+      <tr><td>Sliding Window</td><td><span class="diff medium">🟡 High</span></td><td>1</td><td>1</td><td>4</td><td>2</td><td>7</td><td>Fixed/variable window</td></tr>
+      <tr><td>Linked Lists</td><td><span class="diff hard">🔴 Critical</span></td><td>1</td><td>2</td><td>4</td><td>2</td><td>8</td><td>Reverse, cycle detect, merge</td></tr>
+      <tr><td>Stacks & Queues</td><td><span class="diff medium">🟡 High</span></td><td>1</td><td>2</td><td>4</td><td>1</td><td>7</td><td>Monotonic stack, BFS queue</td></tr>
+      <tr><td>Recursion & BT</td><td><span class="diff hard">🔴 Critical</span></td><td>2</td><td>1</td><td>4</td><td>3</td><td>8</td><td>Permutations, subsets, N-Queens</td></tr>
+      <tr><td>Binary Search</td><td><span class="diff hard">🔴 Critical</span></td><td>2</td><td>2</td><td>5</td><td>2</td><td>9</td><td>Search space reduction, rotated</td></tr>
+      <tr><td>Trees</td><td><span class="diff hard">🔴 Critical</span></td><td>2</td><td>2</td><td>5</td><td>2</td><td>9</td><td>DFS, BFS, LCA, diameter</td></tr>
+      <tr><td>BST</td><td><span class="diff medium">🟡 High</span></td><td>2</td><td>1</td><td>3</td><td>1</td><td>5</td><td>Inorder, validation, kth element</td></tr>
+      <tr><td>Heaps</td><td><span class="diff medium">🟡 High</span></td><td>2</td><td>1</td><td>3</td><td>2</td><td>6</td><td>Top-K, median, merge K lists</td></tr>
+      <tr><td>Tries</td><td><span class="diff easy">🟢 Medium</span></td><td>2</td><td>1</td><td>3</td><td>1</td><td>5</td><td>Insert/search, autocomplete</td></tr>
+      <tr><td>Graphs</td><td><span class="diff hard">🔴 Critical</span></td><td>3</td><td>1</td><td>5</td><td>3</td><td>9</td><td>BFS/DFS, Dijkstra, Union-Find</td></tr>
+      <tr><td>Dynamic Programming</td><td><span class="diff hard">🔴 Critical</span></td><td>3</td><td>1</td><td>5</td><td>4</td><td>10</td><td>1D/2D DP, LCS, Knapsack, DP on trees</td></tr>
+      <tr><td>Greedy</td><td><span class="diff medium">🟡 High</span></td><td>3</td><td>2</td><td>4</td><td>1</td><td>7</td><td>Interval scheduling, activity select</td></tr>
+      <tr><td>Bit Manipulation</td><td><span class="diff easy">🟢 Medium</span></td><td>3</td><td>2</td><td>3</td><td>1</td><td>6</td><td>XOR tricks, power of 2, bit masking</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============ TIMETABLE ============ -->
+<div id="timetable" class="section">
+  <div class="section-header">
+    <h2><span class="icon">📅</span> 30-Day Day-by-Day Schedule</h2>
+    <p>Click any day to expand the full session breakdown. 8–10 hours/day.</p>
+  </div>
+
+  <div class="timetable-filters">
+    <button class="filter-btn active" onclick="filterDays('all')">All Days</button>
+    <button class="filter-btn" onclick="filterDays('week1')">Week 1</button>
+    <button class="filter-btn" onclick="filterDays('week2')">Week 2</button>
+    <button class="filter-btn" onclick="filterDays('week3')">Week 3</button>
+    <button class="filter-btn" onclick="filterDays('week4')">Week 4</button>
+    <button class="filter-btn" onclick="filterDays('mock')">Mock Days</button>
+  </div>
+
+  <div id="days-container"></div>
+</div>
+
+<!-- ============ TRACKER ============ -->
+<div id="tracker" class="section">
+  <div class="section-header">
+    <h2><span class="icon">📊</span> Weekly Progress Tracker</h2>
+    <p>Track completion rates, milestones, and adjust your pace weekly.</p>
+  </div>
+  <div class="tracker-grid">
+    <div class="tracker-card">
+      <div class="tracker-week">Week 1 · Days 1–7</div>
+      <h3>DSA Foundations</h3>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>LeetCode Problems</span><span>35–40</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" style="width:100%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>CS Subjects (OS + OOP)</span><span>2 of 7</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-purple" style="width:28%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>HR Prep</span><span>Intro draft</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:20%"></div></div>
+      </div>
+      <div class="milestone">🏁 Checkpoint D7: 3 Mediums in 90 min, OS + OOP notes done</div>
+    </div>
+    <div class="tracker-card">
+      <div class="tracker-week">Week 2 · Days 8–14</div>
+      <h3>Core Algorithms</h3>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>LeetCode Problems</span><span>40–50</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" style="width:100%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>CS Subjects (DBMS + CN)</span><span>2 more</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-purple" style="width:56%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>ML Basics</span><span>Supervised</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:35%"></div></div>
+      </div>
+      <div class="milestone">🏁 Checkpoint D14: Trees chapter complete + 1 mock interview</div>
+    </div>
+    <div class="tracker-card">
+      <div class="tracker-week">Week 3 · Days 15–21</div>
+      <h3>Advanced + AI/ML</h3>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>LeetCode Problems</span><span>35–45</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" style="width:100%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>CS Subjects (SE + Cloud)</span><span>3 more</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-purple" style="width:85%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>AI/ML + GenAI</span><span>DL + LLMs</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:70%"></div></div>
+      </div>
+      <div class="milestone">🏁 Checkpoint D21: 2 Hard DPs + full contest + AI/ML mock Q&A</div>
+    </div>
+    <div class="tracker-card">
+      <div class="tracker-week">Week 4 · Days 22–30</div>
+      <h3>Mock & Integration</h3>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>Mock Interviews</span><span>4 full mocks</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" style="width:100%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>HR Stories (STAR)</span><span>10+ stories</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-yellow" style="width:100%"></div></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>Aptitude</span><span>QA + LR + VA</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-purple" style="width:100%"></div></div>
+      </div>
+      <div class="milestone">🏁 Checkpoint D30: Interview-ready. 2+ mocks done. Resume polished.</div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:40px">
+    <h2><span class="icon">🎯</span> Company-Specific Focus</h2>
+    <p>What to emphasize for each company type</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Company</th><th>DSA Focus</th><th>CS Focus</th><th>Special Rounds</th><th>Behavioral Style</th></tr>
+      <tr><td>Amazon</td><td>Arrays, Trees, DP, Graphs</td><td>OOP, OS</td><td>Leadership Principles (14 LPs) heavy</td><td>STAR format mandatory</td></tr>
+      <tr><td>Microsoft</td><td>Linked Lists, Trees, Graphs</td><td>OOP, System Design</td><td>Coding + Design + Hiring Manager</td><td>Growth mindset focus</td></tr>
+      <tr><td>Google</td><td>Graphs, DP, Binary Search, Strings</td><td>OS, Networks</td><td>4–5 coding rounds, no system design for SDE1</td><td>Googliness + Leadership</td></tr>
+      <tr><td>Uber</td><td>Graphs, Maps/Geo algos, Heaps</td><td>System Design</td><td>2 coding + 1 design + culture</td><td>Ownership, fast execution</td></tr>
+      <tr><td>Goldman Sachs</td><td>Arrays, DP, Math-heavy</td><td>DBMS, Networking</td><td>Online test + 2–3 interviews</td><td>Motivation for finance + tech</td></tr>
+      <tr><td>JPMorgan / UBS</td><td>Moderate DSA + Aptitude</td><td>DBMS, SQL, Networks</td><td>Written test + HR</td><td>Risk awareness, compliance mindset</td></tr>
+      <tr><td>Adobe</td><td>Graphs, Trees, Strings</td><td>OOP, OS</td><td>Design round for SDE2+</td><td>Creativity + collaboration</td></tr>
+      <tr><td>Atlassian</td><td>All topics, balanced</td><td>Distributed systems basics</td><td>Values interview (open company, no BS)</td><td>Values alignment strongly</td></tr>
+      <tr><td>Service cos (TCS etc.)</td><td>Easy–Medium DSA</td><td>All CS basics</td><td>MCQ + coding + HR + tech</td><td>Adaptability, willingness to learn</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============ DSA 100 ============ -->
+<div id="dsa100" class="section">
+  <div class="section-header">
+    <h2><span class="icon">💻</span> Top 100 DSA Interview Questions</h2>
+    <p>Curated by interview frequency across FAANG, product, and service companies. Solve in order.</p>
+  </div>
+  <div id="dsa-questions"></div>
+</div>
+
+<!-- ============ CS 100 ============ -->
+<div id="cs100" class="section">
+  <div class="section-header">
+    <h2><span class="icon">🖥️</span> Top 100 Core CS Interview Questions</h2>
+    <p>Covers OS, DBMS, CN, OOP, SE, Compiler Design, and Cloud — most asked in tech interviews.</p>
+  </div>
+  <div id="cs-questions"></div>
+</div>
+
+<!-- ============ ML 50 ============ -->
+<div id="ml50" class="section">
+  <div class="section-header">
+    <h2><span class="icon">🤖</span> Top 50 AI/ML + GenAI Interview Questions</h2>
+    <p>Covers classical ML, deep learning, transformers, LLMs, RAG, MLOps, and AI agents.</p>
+  </div>
+  <div id="ml-questions"></div>
+</div>
+
+<!-- ============ 7-DAY REVISION ============ -->
+<div id="revision" class="section">
+  <div class="section-header">
+    <h2><span class="icon">🚀</span> Final 7-Day Revision Strategy</h2>
+    <p>Before your interview week — consolidate, practice, and sharpen your edge.</p>
+  </div>
+  <div class="alert">
+    <span>💡</span>
+    <span>This strategy assumes you've completed the 30-day plan. Focus is on <strong>recall speed</strong>, <strong>pattern recognition</strong>, and <strong>confidence</strong> — not learning new material.</span>
+  </div>
+  <div id="revision-days"></div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ===================== DATA =====================
+
+const days = [
+  // WEEK 1
+  {d:1,week:'week1',title:'Arrays & Strings – Foundation',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Arrays Deep Dive',desc:'Prefix sums, Kadane\'s algo, Dutch National Flag. Read patterns first.'},
+   afternoon:{time:'10 AM–1 PM',title:'Array Problems',desc:'Solve: Two Sum, Best Time to Buy/Sell Stock, Maximum Subarray, Product of Array Except Self, Find Duplicates. 5 problems.'},
+   evening:{time:'3–7 PM',title:'Strings + OS Intro',desc:'String problems: Valid Anagram, Longest Substring Without Repeating, Group Anagrams. Begin OS: Processes vs Threads.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Review all 8 problems. Write patterns in your notebook. Plan tomorrow.'}},
+
+  {d:2,week:'week1',title:'Hashing + Two Pointers',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Hash Maps & Sets',desc:'Understand HashMap internals, collision handling, load factor. Chaining vs open addressing.'},
+   afternoon:{time:'10 AM–1 PM',title:'Hashing Problems',desc:'Subarray Sum = K, Longest Consecutive Sequence, 4Sum, Top K Frequent Elements. 4 problems.'},
+   evening:{time:'3–7 PM',title:'Two Pointers + OOP',desc:'Two Pointers: Container With Most Water, 3Sum, Remove Duplicates. OOP: 4 pillars, SOLID, design patterns overview.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Flashcard the OOP principles. Re-read hashing patterns.'}},
+
+  {d:3,week:'week1',title:'Sliding Window + Linked Lists',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Sliding Window Patterns',desc:'Fixed window, variable window, when to shrink. Template practice.'},
+   afternoon:{time:'10 AM–1 PM',title:'SW + LL Problems',desc:'Max Avg Subarray, Minimum Window Substring, Sliding Window Max. Then Reverse Linked List, Middle of LL, Merge Two Sorted Lists. 6 problems.'},
+   evening:{time:'3–7 PM',title:'Linked List Advanced + OS',desc:'Detect Cycle (Floyd\'s), LRU Cache, Flatten Multi-level LL. OS: Process scheduling (FCFS, SJF, Round Robin).'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Trace through Floyd\'s cycle detection algorithm manually.'}},
+
+  {d:4,week:'week1',title:'Stacks, Queues & Monotonic Stack',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Stack & Queue Theory',desc:'Understand monotonic stack, deque, priority queue basics.'},
+   afternoon:{time:'10 AM–1 PM',title:'Stack/Queue Problems',desc:'Valid Parentheses, Min Stack, Daily Temperatures, Next Greater Element, Largest Rectangle in Histogram, Sliding Window Max. 6 problems.'},
+   evening:{time:'3–7 PM',title:'OS Deep Dive',desc:'Memory management, paging, segmentation, virtual memory, thrashing, deadlocks (Coffman conditions, banker\'s algo).'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Sketch out the monotonic stack template. Review OS deadlock conditions.'}},
+
+  {d:5,week:'week1',title:'Linked Lists Advanced + DBMS Intro',tags:['dsa','cs'],
+   morning:{time:'6–8 AM',title:'LL Hard Problems',desc:'Reverse K Groups, Copy List with Random Pointer, Sort List (Merge Sort on LL), Add Two Numbers as LL.'},
+   afternoon:{time:'10 AM–1 PM',title:'Mixed DSA Practice',desc:'Pick 4 problems from Arrays/Strings/LL that you found hard. Re-attempt without hints.'},
+   evening:{time:'3–7 PM',title:'DBMS Foundations',desc:'ER models, normalization (1NF–BCNF), ACID properties, transactions, isolation levels, SQL joins & window functions.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Write 5 key ACID + isolation level questions and answer them out loud.'}},
+
+  {d:6,week:'week1',title:'Mixed Practice + HR Prep Start',tags:['dsa','hr'],
+   morning:{time:'6–8 AM',title:'Timed Practice',desc:'LeetCode contest simulation: 3 problems in 90 minutes (1 Easy, 2 Medium). Track time per problem.'},
+   afternoon:{time:'10 AM–1 PM',title:'Error Analysis',desc:'Review every problem you got wrong or slow. Understand the optimal approach. Add to error log.'},
+   evening:{time:'3–7 PM',title:'HR Interview Prep',desc:'Draft your self-introduction (2-min version). Write your strengths & weaknesses with examples. Start 3 STAR stories (teamwork, challenge, failure).'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Practice your self-intro out loud 3 times. Time yourself.'}},
+
+  {d:7,week:'week1',title:'🏁 CHECKPOINT 1 – Week 1 Review',tags:['mock','rev'],
+   morning:{time:'6–9 AM',title:'Full Mock — Week 1 Material',desc:'Attempt 5 LeetCode problems (2 Easy, 2 Medium, 1 Hard) from Arrays, Strings, LL, Stacks topics. No hints. 2.5 hrs.'},
+   afternoon:{time:'10 AM–1 PM',title:'Review + Gap Analysis',desc:'Check all solutions. Identify weak patterns. Prioritize for Week 2.'},
+   evening:{time:'3–6 PM',title:'OS + OOP Verbal Mock',desc:'Answer 10 OS questions and 10 OOP questions out loud as if in an interview. Record yourself if possible.'},
+   night:{time:'8–10 PM',title:'Week 1 Recap',desc:'Update your tracker. Note what patterns click and what needs more work. Set 3 goals for Week 2.'}},
+
+  // WEEK 2
+  {d:8,week:'week2',title:'Recursion & Backtracking',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Recursion Fundamentals',desc:'Call stack, base cases, memoization intro. Visualize recursion trees for Fibonacci, factorial.'},
+   afternoon:{time:'10 AM–1 PM',title:'Backtracking Problems',desc:'Subsets, Permutations, Combination Sum, N-Queens, Sudoku Solver, Word Search. 6 problems — trace each tree.'},
+   evening:{time:'3–7 PM',title:'DBMS Advanced',desc:'Indexing (B+ trees), query optimization, stored procedures, triggers, views, concurrency control, 2PL.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Write the backtracking template. Quiz yourself on 3 DBMS indexing questions.'}},
+
+  {d:9,week:'week2',title:'Binary Search – All Patterns',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Binary Search Theory',desc:'Classic template, left/right boundary search, binary search on answer space. 4 templates to master.'},
+   afternoon:{time:'10 AM–1 PM',title:'Binary Search Problems',desc:'Search in Rotated Array, Find Min in Rotated Array, Koko Eating Bananas, Capacity to Ship Packages, Median of Two Sorted Arrays, Search 2D Matrix. 6 problems.'},
+   evening:{time:'3–7 PM',title:'Computer Networks Intro',desc:'OSI model (all 7 layers), TCP vs UDP, HTTP/HTTPS, DNS, DHCP, ARP. Three-way handshake, TLS.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Recall the binary search boundary template without looking. Draw OSI layers.'}},
+
+  {d:10,week:'week2',title:'Trees – Traversals & Patterns',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Tree Fundamentals',desc:'DFS (preorder/inorder/postorder), BFS, diameter, height. Iterative vs recursive traversal.'},
+   afternoon:{time:'10 AM–1 PM',title:'Tree Problems Set 1',desc:'Max Depth, Level Order Traversal, Symmetric Tree, Path Sum, Invert Binary Tree, Lowest Common Ancestor. 6 problems.'},
+   evening:{time:'3–7 PM',title:'Tree Problems Set 2 + Networks',desc:'Binary Tree Max Path Sum, Serialize/Deserialize, Construct from Inorder+Preorder. Networks: IP addressing, subnetting, routing protocols.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Trace LCA algorithm. Draw TCP 3-way handshake from memory.'}},
+
+  {d:11,week:'week2',title:'BST + Heaps',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'BST Theory',desc:'BST properties, insertion, deletion, predecessor/successor. AVL trees (concept only). Inorder = sorted.'},
+   afternoon:{time:'10 AM–1 PM',title:'BST + Heap Problems',desc:'Validate BST, Kth Smallest in BST, Convert Sorted Array to BST. Heaps: Kth Largest, Merge K Sorted Lists, Find Median from Stream, Top K Frequent. 7 problems.'},
+   evening:{time:'3–7 PM',title:'ML Fundamentals Start',desc:'Supervised vs Unsupervised, Bias-Variance tradeoff, overfitting/underfitting, train/val/test split, cross-validation. Linear Regression from scratch.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Explain bias-variance tradeoff out loud. Code a min-heap in Python from scratch.'}},
+
+  {d:12,week:'week2',title:'Tries + Graphs Intro',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Tries',desc:'Insert, search, startsWith. WordDictionary, Autocomplete, Maximum XOR of Two Numbers. 3 problems.'},
+   afternoon:{time:'10 AM–1 PM',title:'Graph Foundations',desc:'Adjacency list vs matrix, BFS, DFS. Flood Fill, Number of Islands, Clone Graph. 3 problems.'},
+   evening:{time:'3–7 PM',title:'ML: Classification Models',desc:'Logistic Regression, Decision Trees (gini, entropy), Random Forest, SVM (kernel trick, C, γ). Implement Logistic Regression in sklearn.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Implement a Trie class from memory. Explain Random Forest bagging in 60 seconds.'}},
+
+  {d:13,week:'week2',title:'Graph Algorithms – BFS/DFS/Topo',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Graph Traversal Patterns',desc:'Multi-source BFS, cycle detection (directed/undirected), topological sort (Kahn\'s + DFS).'},
+   afternoon:{time:'10 AM–1 PM',title:'Graph Problems',desc:'Course Schedule I & II, Rotten Oranges, Pacific Atlantic Water Flow, Word Ladder, Alien Dictionary. 5 problems.'},
+   evening:{time:'3–7 PM',title:'ML: Clustering + Evaluation',desc:'K-Means, DBSCAN, hierarchical clustering. Evaluation: precision, recall, F1, ROC-AUC, confusion matrix. Implement K-Means in Python.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Derive Kahn\'s topological sort algorithm. Know all evaluation metrics cold.'}},
+
+  {d:14,week:'week2',title:'🏁 CHECKPOINT 2 – Mock Interview Day',tags:['mock'],
+   morning:{time:'6–9 AM',title:'Full Coding Mock',desc:'LeetCode contest-style: 4 problems in 90 min (1E, 2M, 1H). Simulate real interview pressure. No IDE autocomplete.'},
+   afternoon:{time:'10 AM–1 PM',title:'Technical Mock (Verbal)',desc:'Answer 15 mixed questions: 5 OS, 5 DBMS, 5 Networks out loud. Time each answer to 2–3 min.'},
+   evening:{time:'3–6 PM',title:'ML Verbal Mock',desc:'Answer 10 ML questions out loud: Linear Regression, Decision Trees, metrics, cross-validation. Explain tradeoffs.'},
+   night:{time:'8–10 PM',title:'Week 2 Recap',desc:'Update error log. Identify your 3 biggest DSA weaknesses. Plan Week 3 to address them.'}},
+
+  // WEEK 3
+  {d:15,week:'week3',title:'Graphs – Weighted + Union Find',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Dijkstra & Bellman-Ford',desc:'Dijkstra (min-heap based), Bellman-Ford (for negative weights), Floyd-Warshall (all-pairs). When to use each.'},
+   afternoon:{time:'10 AM–1 PM',title:'Advanced Graph Problems',desc:'Network Delay Time, Cheapest Flights K Stops, Path with Min Effort. Union-Find: Number of Provinces, Redundant Connection. 5 problems.'},
+   evening:{time:'3–7 PM',title:'Deep Learning Basics',desc:'Neural networks, forward/backward propagation, activation functions (ReLU, sigmoid, softmax), loss functions, optimizers (SGD, Adam).'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Implement Dijkstra from scratch. Draw a 3-layer neural network with formulas.'}},
+
+  {d:16,week:'week3',title:'Dynamic Programming – 1D Patterns',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'DP Fundamentals',desc:'Memoization vs tabulation, state definition, transition. Fibonacci, Climbing Stairs, House Robber as warm-ups.'},
+   afternoon:{time:'10 AM–1 PM',title:'1D DP Problems',desc:'Coin Change, Longest Increasing Subsequence, Decode Ways, Word Break, Jump Game I & II, Min Cost Climbing Stairs. 7 problems.'},
+   evening:{time:'3–7 PM',title:'CNNs & RNNs',desc:'CNN: convolution, pooling, padding, stride, feature maps. RNN: vanishing gradient, LSTM, GRU. Implement a simple CNN in PyTorch/Keras.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Trace DP table for Coin Change. Explain LSTM gates in plain English.'}},
+
+  {d:17,week:'week3',title:'Dynamic Programming – 2D + Strings',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'2D DP Patterns',desc:'Grid DP, interval DP. Understand how to define 2D state from problem structure.'},
+   afternoon:{time:'10 AM–1 PM',title:'2D DP Problems',desc:'Unique Paths, Minimum Path Sum, Edit Distance, Longest Common Subsequence, Regular Expression Matching, Burst Balloons. 6 problems.'},
+   evening:{time:'3–7 PM',title:'Transformers + Attention',desc:'Self-attention, multi-head attention, positional encoding, encoder-decoder, BERT vs GPT architecture. Read "Attention is All You Need" abstract + summary.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Trace the edit distance DP table. Draw the Transformer attention block.'}},
+
+  {d:18,week:'week3',title:'DP on Trees/Graphs + Knapsack',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Knapsack Variants',desc:'0/1 Knapsack, unbounded knapsack, partition problem. Identify knapsack patterns in new problems.'},
+   afternoon:{time:'10 AM–1 PM',title:'DP Hard Problems',desc:'Knapsack, Partition Equal Subset Sum, Target Sum, Best Time to Buy/Sell with Cooldown, Palindrome Partitioning II. 5 problems.'},
+   evening:{time:'3–7 PM',title:'LLMs + RAG',desc:'GPT architecture, pretraining vs fine-tuning, RLHF, prompt engineering techniques, RAG pipeline (retriever + generator), vector databases (FAISS, Pinecone, ChromaDB).'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Explain RAG pipeline end-to-end. Code a simple RAG demo with LangChain mentally.'}},
+
+  {d:19,week:'week3',title:'Greedy + Bit Manipulation',tags:['dsa'],
+   morning:{time:'6–8 AM',title:'Greedy Theory',desc:'When greedy works (exchange argument proof). Interval problems: Meeting Rooms, Non-overlapping Intervals, Jump Game proof.'},
+   afternoon:{time:'10 AM–1 PM',title:'Greedy + Bit Problems',desc:'Activity Selection, Gas Station, Candy, Task Scheduler, Single Number (XOR), Power of Two, Counting Bits, Reverse Bits, Number of 1 Bits. 9 problems.'},
+   evening:{time:'3–7 PM',title:'AI Agents + LangChain + MLOps',desc:'AI agents (ReAct, tool use), LangChain chains and memory, vector stores. MLOps: CI/CD for ML, model versioning, monitoring drift, A/B testing models.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Explain the greedy proof for Activity Selection. Draw the ReAct loop for an AI agent.'}},
+
+  {d:20,week:'week3',title:'Software Engineering + Cloud + Compiler',tags:['cs'],
+   morning:{time:'6–8 AM',title:'SE Concepts',desc:'SDLC models (Agile, Waterfall, Scrum), design patterns (Factory, Singleton, Observer, Strategy), REST API design principles.'},
+   afternoon:{time:'10 AM–1 PM',title:'Cloud + Compiler Basics',desc:'AWS/GCP/Azure: EC2, S3, Lambda, containers, Kubernetes basics. Compiler: lexing, parsing, AST, semantic analysis, code generation (conceptual only).'},
+   evening:{time:'3–7 PM',title:'Aptitude – Quant + Logical',desc:'Speed-Distance-Time, Work-Pipes, Permutations-Combinations, Probability. Practice 30 questions from previous placement papers.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Solve 5 aptitude questions on paper without calculator. Review design patterns.'}},
+
+  {d:21,week:'week3',title:'🏁 CHECKPOINT 3 – Full Mock Contest',tags:['mock'],
+   morning:{time:'6–9 AM',title:'LeetCode Contest Simulation',desc:'5 problems in 2 hours (2E, 2M, 1H) — all topics mixed. Strict timer. Submit, don\'t just solve.'},
+   afternoon:{time:'10 AM–1 PM',title:'AI/ML Technical Mock',desc:'Verbal Q&A: 5 ML, 3 DL, 4 GenAI/LLM questions. Explain your answers as if to a senior engineer. Record if possible.'},
+   evening:{time:'3–6 PM',title:'STAR Story Practice',desc:'Practice 8 STAR stories: leadership, conflict, failure, teamwork, impact, innovation, deadline pressure, cross-team work.'},
+   night:{time:'8–10 PM',title:'Week 3 Recap',desc:'Finalize error log. You should have solved 110+ problems total. Identify last gaps.'}},
+
+  // WEEK 4
+  {d:22,week:'week4',title:'Company-Specific DSA (FAANG)',tags:['dsa','mock'],
+   morning:{time:'6–8 AM',title:'Amazon Top Problems',desc:'LRU Cache, Trapping Rain Water, Median of Data Stream, Merge Intervals, K Closest Points. Amazon focuses on Arrays, DP, Graphs.'},
+   afternoon:{time:'10 AM–1 PM',title:'Google/Microsoft Problems',desc:'Google: Word Ladder, Alien Dictionary, Skyline Problem. Microsoft: Clone Graph, Validate BST, Design Hit Counter.'},
+   evening:{time:'3–7 PM',title:'HR – Amazon Leadership Principles',desc:'Study all 14 Amazon LPs. Write 1 STAR story per LP. Practice "Why Amazon?", "Tell me about yourself" for Amazon context.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Speed-run 5 problems you solved before. Time per problem should be <20 min.'}},
+
+  {d:23,week:'week4',title:'System Design Intro + Uber/Atlassian',tags:['dsa','cs'],
+   morning:{time:'6–8 AM',title:'System Design Basics',desc:'Scalability, load balancing, caching (Redis), databases (SQL vs NoSQL), CDN, message queues (Kafka). For SDE1, know concepts not full designs.'},
+   afternoon:{time:'10 AM–1 PM',title:'Uber/Atlassian Problems',desc:'Uber: Dijkstra variants, geo-hashing concept, rate limiting. Atlassian: REST API design, concurrent data structure problems.'},
+   evening:{time:'3–7 PM',title:'Behavioral – Conflict + Leadership',desc:'Practice: "Tell me about a time you disagreed with your manager", "Biggest professional failure", "How you handled ambiguity". Polish STAR format.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Answer 3 Amazon LP questions out loud. Draw a high-level URL shortener design.'}},
+
+  {d:24,week:'week4',title:'Finance Companies (GS/JPM/UBS)',tags:['dsa','cs'],
+   morning:{time:'6–8 AM',title:'Finance DSA Focus',desc:'Math-heavy problems: Number of Ways, Combination problems, Matrix problems. GS loves math-based DP.'},
+   afternoon:{time:'10 AM–1 PM',title:'SQL + DBMS for Finance',desc:'Complex SQL: window functions (RANK, ROW_NUMBER, LAG/LEAD), CTEs, subqueries, query optimization, indexing strategies.'},
+   evening:{time:'3–7 PM',title:'Aptitude – Full Practice Set',desc:'3 mock aptitude tests (30 questions each): Quant, Logical Reasoning, Verbal. Aim for 80%+ accuracy.'},
+   night:{time:'9–10 PM',title:'Revision',desc:'Review wrong aptitude answers. Practice 3 SQL window function problems.'}},
+
+  {d:25,week:'week4',title:'🎤 Full Mock Interview #1',tags:['mock'],
+   morning:{time:'6–10 AM',title:'Prep & Warm-up',desc:'Review patterns. Do 3 easy problems to warm up. Review your self-intro. Calm down, get focused.'},
+   afternoon:{time:'10 AM–1 PM',title:'Full SWE Mock Interview',desc:'Simulate a 45-min coding interview with a friend/online platform (Pramp, interviewing.io). 2 problems + verbal explanation. Get recorded feedback.'},
+   evening:{time:'3–6 PM',title:'Full HR Mock Interview',desc:'30-min HR round simulation: self-intro, 5 behavioral questions, why this company, salary expectation, questions to ask. Full role-play.'},
+   night:{time:'8–10 PM',title:'Post-Mock Review',desc:'Write down every error, hesitation, and improvement area. Prioritize fixes for the next 5 days.'}},
+
+  {d:26,week:'week4',title:'Weak Topic Blitz + Resume Polish',tags:['dsa','hr'],
+   morning:{time:'6–9 AM',title:'Targeted Problem Blitz',desc:'Pick your 3 weakest topics from error log. Solve 2 problems from each. Focus on understanding, not speed.'},
+   afternoon:{time:'10 AM–1 PM',title:'Resume Review',desc:'Review each bullet point: is it quantified? Does it show impact? STAR format for each project. Tailor for SWE + AI/ML roles.'},
+   evening:{time:'3–6 PM',title:'Project Deep Dive',desc:'For each project: what problem did it solve, tech stack, your role, challenges, results. Prepare 2-min and 5-min versions. Anticipate technical follow-up questions.'},
+   night:{time:'8–10 PM',title:'Revision',desc:'Practice project explanation to a non-technical friend. Refine clarity.'}},
+
+  {d:27,week:'week4',title:'Mixed Hard Problem Set',tags:['dsa'],
+   morning:{time:'6–9 AM',title:'Hard DSA Sprint',desc:'Attempt 3 Hard problems: 1 Graph, 1 DP, 1 Free choice. 30–45 min per problem. No peeking for first 25 min.'},
+   afternoon:{time:'10 AM–1 PM',title:'Hard Problem Review',desc:'Deep-dive solutions. Understand every line. Could you explain this to an interviewer step by step?'},
+   evening:{time:'3–6 PM',title:'Verbal Ability + Communication',desc:'Reading comprehension, vocabulary, sentence correction. Practice speaking about technical topics clearly. Record a 3-min technical explanation of a DSA topic.'},
+   night:{time:'8–10 PM',title:'Revision',desc:'Run through 10 flashcards each for OS, DBMS, Networks, OOP. 30 seconds per answer.'}},
+
+  {d:28,week:'week4',title:'🎤 Full Mock Interview #2 (AI/ML focus)',tags:['mock'],
+   morning:{time:'6–9 AM',title:'AI/ML Mock Prep',desc:'Review: Linear Regression, Decision Trees, Neural Nets, Transformers, RAG pipeline. Know implementation-level details.'},
+   afternoon:{time:'10 AM–1 PM',title:'Full AI/ML Interview Simulation',desc:'45-min session: 10 conceptual questions + 2 coding problems (ML-flavored: matrix ops, gradient descent, K-Means implementation). Use Pramp or a peer.'},
+   evening:{time:'3–6 PM',title:'Behavioral + Why This Company',desc:'Rehearse "Why do you want to work in AI/ML?", "Tell me about an ML project you built", "How did you handle model failure". Polish answers.'},
+   night:{time:'8–10 PM',title:'Consolidation',desc:'List your top 10 strongest topics and top 5 remaining gaps. Make a plan for Day 29–30.'}},
+
+  {d:29,week:'week4',title:'Final Consolidation',tags:['rev'],
+   morning:{time:'6–9 AM',title:'Pattern Speed Recall',desc:'Go through all 17 DSA topic templates. 5 minutes per topic. Can you write the template without looking?'},
+   afternoon:{time:'10 AM–1 PM',title:'CS Subject Flash Cards',desc:'50 rapid-fire CS questions across all subjects. Under 90 seconds per answer. Focus on clarity, not length.'},
+   evening:{time:'3–6 PM',title:'Final HR Story Polish',desc:'Run all STAR stories one more time. Record yourself for the last time. Listen back for filler words, clarity, confidence.'},
+   night:{time:'8–10 PM',title:'Mindset & Rest Prep',desc:'Write a "cheat sheet" of your top 5 problem patterns. Get 8 hours of sleep. No new material tonight.'}},
+
+  {d:30,week:'week4',title:'🏁 CHECKPOINT 4 – Interview Simulation Day',tags:['mock'],
+   morning:{time:'7–10 AM',title:'Warm-up Problems',desc:'3 easy/medium problems to get in flow. No hard problems. Build confidence, not stress.'},
+   afternoon:{time:'10 AM–12 PM',title:'Full Mock Round',desc:'Final 60-min full mock: coding + behavioral + 5 CS questions. Simulate the real interview day experience completely.'},
+   evening:{time:'2–5 PM',title:'Gap Patch',desc:'Quick fixes on anything that came up in mock. Final review of company-specific prep for your target companies.'},
+   night:{time:'7–9 PM',title:'Rest & Reset',desc:'You are interview-ready. Review your strengths list. Good sleep. Trust your preparation.'}}
+];
+
+const dsaQuestions = [
+  {cat:'Arrays & Strings', color:'blue', qs:[
+    {n:1,q:'Two Sum',diff:'easy'},{n:2,q:'Best Time to Buy and Sell Stock',diff:'easy'},
+    {n:3,q:'Maximum Subarray (Kadane\'s)',diff:'medium'},{n:4,q:'Product of Array Except Self',diff:'medium'},
+    {n:5,q:'Container With Most Water',diff:'medium'},{n:6,q:'3Sum',diff:'medium'},
+    {n:7,q:'Trapping Rain Water',diff:'hard'},{n:8,q:'Minimum Window Substring',diff:'hard'},
+    {n:9,q:'Longest Substring Without Repeating Characters',diff:'medium'},
+    {n:10,q:'Valid Anagram',diff:'easy'},{n:11,q:'Group Anagrams',diff:'medium'},
+    {n:12,q:'Longest Palindromic Substring',diff:'medium'},
+  ]},
+  {cat:'Two Pointers & Sliding Window', color:'purple', qs:[
+    {n:13,q:'Remove Duplicates from Sorted Array',diff:'easy'},{n:14,q:'Move Zeroes',diff:'easy'},
+    {n:15,q:'Sliding Window Maximum',diff:'hard'},{n:16,q:'Permutation in String',diff:'medium'},
+    {n:17,q:'Fruits Into Baskets',diff:'medium'},{n:18,q:'Max Consecutive Ones III',diff:'medium'},
+    {n:19,q:'Minimum Size Subarray Sum',diff:'medium'},
+  ]},
+  {cat:'Linked Lists', color:'green', qs:[
+    {n:20,q:'Reverse Linked List',diff:'easy'},{n:21,q:'Middle of the Linked List',diff:'easy'},
+    {n:22,q:'Linked List Cycle Detection (Floyd\'s)',diff:'medium'},
+    {n:23,q:'Merge Two Sorted Lists',diff:'easy'},{n:24,q:'Merge K Sorted Lists',diff:'hard'},
+    {n:25,q:'Reverse Nodes in K-Group',diff:'hard'},{n:26,q:'LRU Cache',diff:'medium'},
+    {n:27,q:'Copy List with Random Pointer',diff:'medium'},
+  ]},
+  {cat:'Stacks & Queues', color:'yellow', qs:[
+    {n:28,q:'Valid Parentheses',diff:'easy'},{n:29,q:'Min Stack',diff:'medium'},
+    {n:30,q:'Daily Temperatures',diff:'medium'},{n:31,q:'Next Greater Element I',diff:'easy'},
+    {n:32,q:'Largest Rectangle in Histogram',diff:'hard'},
+    {n:33,q:'Decode String',diff:'medium'},{n:34,q:'Evaluate Reverse Polish Notation',diff:'medium'},
+  ]},
+  {cat:'Recursion & Backtracking', color:'red', qs:[
+    {n:35,q:'Subsets',diff:'medium'},{n:36,q:'Permutations',diff:'medium'},
+    {n:37,q:'Combination Sum',diff:'medium'},{n:38,q:'Letter Combinations of Phone Number',diff:'medium'},
+    {n:39,q:'N-Queens',diff:'hard'},{n:40,q:'Sudoku Solver',diff:'hard'},
+    {n:41,q:'Word Search',diff:'medium'},{n:42,q:'Palindrome Partitioning',diff:'medium'},
+  ]},
+  {cat:'Binary Search', color:'blue', qs:[
+    {n:43,q:'Binary Search (classic)',diff:'easy'},{n:44,q:'Search in Rotated Sorted Array',diff:'medium'},
+    {n:45,q:'Find Minimum in Rotated Array',diff:'medium'},{n:46,q:'Koko Eating Bananas',diff:'medium'},
+    {n:47,q:'Capacity to Ship Packages Within D Days',diff:'medium'},
+    {n:48,q:'Median of Two Sorted Arrays',diff:'hard'},{n:49,q:'Find Peak Element',diff:'medium'},
+    {n:50,q:'Search a 2D Matrix',diff:'medium'},
+  ]},
+  {cat:'Trees', color:'green', qs:[
+    {n:51,q:'Maximum Depth of Binary Tree',diff:'easy'},{n:52,q:'Level Order Traversal',diff:'medium'},
+    {n:53,q:'Lowest Common Ancestor of BST',diff:'medium'},
+    {n:54,q:'Binary Tree Max Path Sum',diff:'hard'},{n:55,q:'Serialize and Deserialize Binary Tree',diff:'hard'},
+    {n:56,q:'Construct BT from Preorder and Inorder',diff:'medium'},
+    {n:57,q:'Diameter of Binary Tree',diff:'easy'},{n:58,q:'Symmetric Tree',diff:'easy'},
+    {n:59,q:'Validate Binary Search Tree',diff:'medium'},{n:60,q:'Kth Smallest in BST',diff:'medium'},
+  ]},
+  {cat:'Heaps & Tries', color:'purple', qs:[
+    {n:61,q:'Kth Largest Element in Array',diff:'medium'},{n:62,q:'Top K Frequent Elements',diff:'medium'},
+    {n:63,q:'Find Median from Data Stream',diff:'hard'},{n:64,q:'Task Scheduler',diff:'medium'},
+    {n:65,q:'Reorganize String',diff:'medium'},{n:66,q:'Implement Trie (Prefix Tree)',diff:'medium'},
+    {n:67,q:'Word Search II (Trie + Backtracking)',diff:'hard'},
+    {n:68,q:'Maximum XOR of Two Numbers (Trie)',diff:'medium'},
+  ]},
+  {cat:'Graphs', color:'red', qs:[
+    {n:69,q:'Number of Islands',diff:'medium'},{n:70,q:'Clone Graph',diff:'medium'},
+    {n:71,q:'Course Schedule (Topological Sort)',diff:'medium'},{n:72,q:'Course Schedule II',diff:'medium'},
+    {n:73,q:'Pacific Atlantic Water Flow',diff:'medium'},{n:74,q:'Word Ladder',diff:'hard'},
+    {n:75,q:'Network Delay Time (Dijkstra)',diff:'medium'},
+    {n:76,q:'Cheapest Flights Within K Stops',diff:'medium'},
+    {n:77,q:'Number of Connected Components (Union-Find)',diff:'medium'},
+    {n:78,q:'Alien Dictionary',diff:'hard'},
+  ]},
+  {cat:'Dynamic Programming', color:'yellow', qs:[
+    {n:79,q:'Climbing Stairs',diff:'easy'},{n:80,q:'House Robber',diff:'medium'},
+    {n:81,q:'Coin Change',diff:'medium'},{n:82,q:'Longest Increasing Subsequence',diff:'medium'},
+    {n:83,q:'Longest Common Subsequence',diff:'medium'},{n:84,q:'Edit Distance',diff:'hard'},
+    {n:85,q:'Partition Equal Subset Sum',diff:'medium'},{n:86,q:'Word Break',diff:'medium'},
+    {n:87,q:'Unique Paths',diff:'medium'},{n:88,q:'Jump Game',diff:'medium'},
+    {n:89,q:'Best Time to Buy/Sell with Cooldown',diff:'medium'},
+    {n:90,q:'Burst Balloons',diff:'hard'},{n:91,q:'Regular Expression Matching',diff:'hard'},
+  ]},
+  {cat:'Greedy & Bit Manipulation', color:'green', qs:[
+    {n:92,q:'Non-overlapping Intervals',diff:'medium'},{n:93,q:'Merge Intervals',diff:'medium'},
+    {n:94,q:'Gas Station',diff:'medium'},{n:95,q:'Jump Game II (min jumps)',diff:'medium'},
+    {n:96,q:'Single Number (XOR)',diff:'easy'},{n:97,q:'Counting Bits',diff:'easy'},
+    {n:98,q:'Reverse Bits',diff:'easy'},{n:99,q:'Number of 1 Bits',diff:'easy'},
+    {n:100,q:'Missing Number',diff:'easy'},
+  ]},
+];
+
+const csQuestions = [
+  {cat:'Operating Systems (20 Qs)', color:'blue', qs:[
+    {n:1,q:'What is the difference between a process and a thread?'},{n:2,q:'Explain the various CPU scheduling algorithms with examples.'},
+    {n:3,q:'What are the four necessary conditions for a deadlock?'},{n:4,q:'Explain Banker\'s Algorithm for deadlock avoidance.'},
+    {n:5,q:'What is virtual memory and how does paging work?'},{n:6,q:'Explain TLB (Translation Lookaside Buffer).'},
+    {n:7,q:'What is thrashing and how can it be prevented?'},{n:8,q:'Differentiate between internal and external fragmentation.'},
+    {n:9,q:'What are semaphores and mutexes? When to use each?'},{n:10,q:'Explain the Producer-Consumer problem and its solution.'},
+    {n:11,q:'What is a context switch? What overhead does it cause?'},{n:12,q:'Explain different memory allocation strategies (first fit, best fit, worst fit).'},
+    {n:13,q:'What is the difference between preemptive and non-preemptive scheduling?'},{n:14,q:'What is a race condition? Give an example.'},
+    {n:15,q:'Explain page replacement algorithms (LRU, FIFO, Optimal).'},{n:16,q:'What is an inode? How does a filesystem track files?'},
+    {n:17,q:'Difference between monolithic kernel and microkernel.'},{n:18,q:'What is a zombie process? How to handle it?'},
+    {n:19,q:'Explain inter-process communication (IPC) methods.'},{n:20,q:'What is copy-on-write? Where is it used?'},
+  ]},
+  {cat:'DBMS (20 Qs)', color:'purple', qs:[
+    {n:21,q:'Explain ACID properties with examples.'},{n:22,q:'What are the different isolation levels in transactions?'},
+    {n:23,q:'Explain normalization forms up to BCNF with examples.'},{n:24,q:'What is a B+ Tree and why is it used for indexing?'},
+    {n:25,q:'Explain different types of SQL joins with examples.'},{n:26,q:'What is the difference between clustered and non-clustered indexes?'},
+    {n:27,q:'What is a deadlock in DBMS? How is it handled?'},{n:28,q:'Explain two-phase locking (2PL) protocol.'},
+    {n:29,q:'What is the difference between SQL and NoSQL databases?'},{n:30,q:'Write a SQL query to find the Nth highest salary.'},
+    {n:31,q:'Explain window functions: RANK, ROW_NUMBER, DENSE_RANK, LAG, LEAD.'},{n:32,q:'What is a CTE (Common Table Expression)? When to use it?'},
+    {n:33,q:'What is denormalization and when would you use it?'},{n:34,q:'Explain the CAP theorem.'},
+    {n:35,q:'What is sharding? How does horizontal scaling work in databases?'},{n:36,q:'Explain MVCC (Multi-Version Concurrency Control).'},
+    {n:37,q:'What is the difference between a view and a materialized view?'},{n:38,q:'How do stored procedures differ from functions in SQL?'},
+    {n:39,q:'What is query optimization? How does a query planner work?'},{n:40,q:'Explain the difference between DELETE, TRUNCATE, and DROP.'},
+  ]},
+  {cat:'Computer Networks (20 Qs)', color:'green', qs:[
+    {n:41,q:'Explain the OSI model — purpose of each layer.'},{n:42,q:'How does TCP 3-way handshake work? And the 4-way termination?'},
+    {n:43,q:'What is the difference between TCP and UDP? Give use cases.'},{n:44,q:'How does DNS resolution work step by step?'},
+    {n:45,q:'Explain HTTP vs HTTPS. What does TLS provide?'},{n:46,q:'What is the difference between IPv4 and IPv6?'},
+    {n:47,q:'Explain subnetting and CIDR notation.'},{n:48,q:'What is ARP and how does it work?'},
+    {n:49,q:'What is NAT? Why is it used?'},{n:50,q:'Difference between hub, switch, and router.'},
+    {n:51,q:'What is a CDN and how does it improve performance?'},{n:52,q:'Explain HTTP/2 vs HTTP/1.1 improvements.'},
+    {n:53,q:'What is a WebSocket? How is it different from HTTP?'},{n:54,q:'Explain BGP (Border Gateway Protocol) at a high level.'},
+    {n:55,q:'What is a VLAN? Why is it used?'},{n:56,q:'How does load balancing work? Types: DNS, Layer 4, Layer 7.'},
+    {n:57,q:'What is the difference between a firewall and a proxy?'},{n:58,q:'Explain SSL/TLS handshake.'},
+    {n:59,q:'What causes packet loss and how is it handled in TCP?'},{n:60,q:'Explain REST vs GraphQL vs gRPC.'},
+  ]},
+  {cat:'OOP & Software Engineering (20 Qs)', color:'yellow', qs:[
+    {n:61,q:'Explain the 4 pillars of OOP with code examples.'},{n:62,q:'What are the SOLID principles? Give a violation example for each.'},
+    {n:63,q:'Difference between abstract class and interface in Java/Python.'},{n:64,q:'Explain method overloading vs overriding.'},
+    {n:65,q:'What is a design pattern? Explain Factory, Singleton, and Observer.'},{n:66,q:'What is the Strategy pattern? When would you use it?'},
+    {n:67,q:'Explain Dependency Injection and Inversion of Control.'},{n:68,q:'What is polymorphism? Give a real-world example.'},
+    {n:69,q:'Difference between composition and inheritance. When to use each?'},{n:70,q:'Explain Agile vs Waterfall SDLC.'},
+    {n:71,q:'What is CI/CD? How does it work in a real project?'},{n:72,q:'What is test-driven development (TDD)?'},
+    {n:73,q:'Explain microservices vs monolithic architecture.'},{n:74,q:'What are design principles for REST API design?'},
+    {n:75,q:'What is technical debt? How do you manage it?'},{n:76,q:'What is the difference between unit, integration, and E2E tests?'},
+    {n:77,q:'Explain how you would design a URL shortener at a high level.'},{n:78,q:'What is eventual consistency? When is it acceptable?'},
+    {n:79,q:'What is a message queue (Kafka, RabbitMQ)? When to use one?'},{n:80,q:'Explain the Decorator pattern with a real example.'},
+  ]},
+  {cat:'Cloud, Compiler & Misc (20 Qs)', color:'red', qs:[
+    {n:81,q:'What is the difference between IaaS, PaaS, and SaaS?'},{n:82,q:'Explain serverless computing. What are its trade-offs?'},
+    {n:83,q:'What is Kubernetes? What problem does it solve?'},{n:84,q:'Explain Docker containers vs virtual machines.'},
+    {n:85,q:'What is auto-scaling? How does it work in AWS?'},{n:86,q:'Explain the phases of a compiler (lexer → parser → codegen).'},
+    {n:87,q:'What is an AST (Abstract Syntax Tree)?'},{n:88,q:'What is the difference between interpreted and compiled languages?'},
+    {n:89,q:'What is garbage collection? How does JVM GC work?'},{n:90,q:'Explain JIT (Just-In-Time) compilation.'},
+    {n:91,q:'What is a race condition in multi-threaded code? How to fix it?'},{n:92,q:'Explain eventual consistency in distributed systems.'},
+    {n:93,q:'What is the CAP theorem? Give a real system example for each combination.'},{n:94,q:'Explain consistent hashing and its use in distributed systems.'},
+    {n:95,q:'What is a bloom filter? Where is it used?'},{n:96,q:'Explain the difference between strong and eventual consistency.'},
+    {n:97,q:'What is a cache stampede? How to prevent it?'},{n:98,q:'What is a reverse proxy? Give examples (Nginx, HAProxy).'},
+    {n:99,q:'Explain MapReduce at a high level.'},{n:100,q:'What is a content delivery network (CDN)? How does cache invalidation work?'},
+  ]},
+];
+
+const mlQuestions = [
+  {cat:'ML Fundamentals (15 Qs)', color:'blue', qs:[
+    {n:1,q:'What is the bias-variance tradeoff? How does model complexity affect it?'},
+    {n:2,q:'Explain overfitting and underfitting. How do you detect and fix each?'},
+    {n:3,q:'What is cross-validation? Why is k-fold preferred?'},
+    {n:4,q:'Explain precision, recall, F1 score, and when to prioritize each.'},
+    {n:5,q:'What is the ROC-AUC curve? When is it misleading?'},
+    {n:6,q:'Explain gradient descent variants: batch, mini-batch, stochastic.'},
+    {n:7,q:'What is the curse of dimensionality? How does PCA address it?'},
+    {n:8,q:'What is regularization? Explain L1 vs L2 with effects on feature selection.'},
+    {n:9,q:'How do you handle imbalanced datasets?'},
+    {n:10,q:'What is feature engineering? Give 3 techniques you\'ve used.'},
+    {n:11,q:'Difference between parametric and non-parametric models.'},
+    {n:12,q:'What is the difference between generative and discriminative models?'},
+    {n:13,q:'Explain ensemble methods: bagging vs boosting.'},
+    {n:14,q:'What is a learning rate? What happens if it\'s too high or too low?'},
+    {n:15,q:'How does Random Forest reduce variance compared to a single Decision Tree?'},
+  ]},
+  {cat:'Deep Learning & Neural Networks (15 Qs)', color:'purple', qs:[
+    {n:16,q:'Explain forward and backward propagation mathematically.'},
+    {n:17,q:'What is vanishing gradient? How do LSTM and ResNet solve it?'},
+    {n:18,q:'What are activation functions? Compare ReLU, sigmoid, tanh, softmax.'},
+    {n:19,q:'Explain batch normalization — why it helps training.'},
+    {n:20,q:'What is dropout? How does it prevent overfitting?'},
+    {n:21,q:'Explain CNN architecture: convolution, pooling, stride, padding.'},
+    {n:22,q:'What is transfer learning? When is it effective?'},
+    {n:23,q:'How do LSTM and GRU differ? When would you use each?'},
+    {n:24,q:'What is the attention mechanism? Explain self-attention in detail.'},
+    {n:25,q:'Explain multi-head attention. Why is it better than single-head?'},
+    {n:26,q:'What is positional encoding and why is it needed in Transformers?'},
+    {n:27,q:'Explain the Transformer architecture (encoder-decoder) end-to-end.'},
+    {n:28,q:'What is a ResNet? How do skip connections help?'},
+    {n:29,q:'Explain GANs — generator, discriminator, training instability.'},
+    {n:30,q:'What is knowledge distillation? When is it useful?'},
+  ]},
+  {cat:'LLMs, GenAI & RAG (12 Qs)', color:'green', qs:[
+    {n:31,q:'Explain the GPT architecture. How does it differ from BERT?'},
+    {n:32,q:'What is pretraining vs fine-tuning vs RLHF?'},
+    {n:33,q:'What is RAG (Retrieval-Augmented Generation)? Explain the pipeline.'},
+    {n:34,q:'What are vector databases? How does similarity search work (FAISS, cosine sim)?'},
+    {n:35,q:'What is prompt engineering? List 5 techniques (few-shot, CoT, etc).'},
+    {n:36,q:'What is an AI agent? Explain the ReAct framework.'},
+    {n:37,q:'What is LangChain? What problems does it solve?'},
+    {n:38,q:'What is hallucination in LLMs? How can RAG reduce it?'},
+    {n:39,q:'Explain tokenization and why it matters for LLMs.'},
+    {n:40,q:'What is LoRA (Low-Rank Adaptation)? Why is it efficient for fine-tuning?'},
+    {n:41,q:'What is a context window? What are its limitations?'},
+    {n:42,q:'Explain embedding models. How is text converted to vectors?'},
+  ]},
+  {cat:'MLOps & Practical (8 Qs)', color:'yellow', qs:[
+    {n:43,q:'What is MLOps? What are the key stages in an ML pipeline?'},
+    {n:44,q:'How do you detect and handle data drift and concept drift?'},
+    {n:45,q:'Explain A/B testing for ML models. What are common pitfalls?'},
+    {n:46,q:'What is model versioning? How do tools like MLflow help?'},
+    {n:47,q:'What is feature store? Why is it used in production ML?'},
+    {n:48,q:'Explain model serving patterns: online vs batch inference.'},
+    {n:49,q:'How would you debug a model that performs well offline but poorly in production?'},
+    {n:50,q:'What is shadow deployment in ML? How does canary deployment work?'},
+  ]},
+];
+
+const revisionDays = [
+  {day:'R1', label:'DSA Sprint', title:'Speed Review — All 17 Topics',
+   items:['Write each DSA template from memory (5 min/topic)', 'Solve 1 medium from each: Arrays, LL, Trees, Graphs, DP', 'Review your personal error log — patterns you missed', 'Timed: 5 problems in 90 minutes']},
+  {day:'R2', label:'CS Subjects', title:'Core CS Flash Review',
+   items:['OS: Process, scheduling, memory, deadlocks, IPC', 'DBMS: ACID, normalization, indexing, SQL window functions', 'Networks: OSI, TCP/UDP, HTTP, DNS, TLS', 'OOP: SOLID, design patterns, interface vs abstract', 'Compiler/Cloud: 5 key questions each — verbal answers']},
+  {day:'R3', label:'AI/ML', title:'AI/ML Concepts Deep Recall',
+   items:['ML: bias-variance, regularization, ensemble, metrics', 'DL: backprop, CNNs, LSTMs, Transformers', 'LLMs: GPT, fine-tuning, RLHF, RAG pipeline', 'Explain LangChain agent flow out loud end-to-end', 'Implement KNN and K-Means from scratch in Python']},
+  {day:'R4', label:'Mock #1', title:'Full Technical Interview Simulation',
+   items:['45-min coding round: 2 problems (medium + hard)', 'Explain your approach before coding — think out loud', '15-min CS verbal Q&A round (mixed topics)', '10-min AI/ML round — 5 conceptual questions', 'Debrief: what went well, what to fix']},
+  {day:'R5', label:'HR & Behavioral', title:'HR & Communication Polish',
+   items:['Run all STAR stories — record yourself', 'Practice: self-intro (2-min version, 3 variants)', 'Why this company? (5 different company answers)', '"Why should we hire you?" — 2-minute pitch', 'Questions to ask the interviewer — prepare 5 good ones']},
+  {day:'R6', label:'Mock #2', title:'Full End-to-End Interview Day Simulation',
+   items:['Full day simulation: coding + CS + AI/ML + HR', 'Use Pramp or peer for coding round', 'Get feedback on communication style, not just correctness', 'Review company-specific questions for your top 3 targets', 'Finalize your "cheat sheet" — 1 page of key patterns & formulas']},
+  {day:'R7', label:'Interview Day', title:'Final Prep & Mindset',
+   items:['Light warm-up: 2 easy problems only — build confidence', 'Review your 1-page cheat sheet one last time', 'Review your project talking points — know them cold', 'Pack your essentials: resume (5+ copies), ID, notebook', 'Sleep 8 hours, eat well, arrive early. You\'re ready.']},
+];
+
+// ===================== RENDER =====================
+
+function renderDays() {
+  const container = document.getElementById('days-container');
+  let html = '';
+  let lastWeek = '';
+  days.forEach(day => {
+    if (day.week !== lastWeek) {
+      const wn = {week1:'Week 1',week2:'Week 2',week3:'Week 3',week4:'Week 4'}[day.week];
+      const theme = {week1:'DSA Foundations',week2:'Core Algorithms',week3:'Advanced DSA + AI/ML',week4:'Integration & Mock Interviews'}[day.week];
+      html += `<div style="margin:28px 0 12px;display:flex;align-items:center;gap:12px"><div style="height:1px;flex:1;background:var(--border)"></div><span style="font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;text-transform:uppercase;letter-spacing:1px">${wn} — ${theme}</span><div style="height:1px;flex:1;background:var(--border)"></div></div>`;
+      lastWeek = day.week;
+    }
+    const tagHtml = day.tags.map(t => `<span class="tag tag-${t}">${t.toUpperCase()}</span>`).join('');
+    const isCheckpoint = day.tags.includes('mock') && day.d % 7 === 0;
+    html += `
+    <div class="day-card" data-week="${day.week}" data-tags="${day.tags.join(',')}" id="day-${day.d}">
+      <div class="day-header" onclick="toggleDay(${day.d})">
+        <span class="day-num">DAY ${day.d}</span>
+        <span class="day-title">${isCheckpoint ? '🏁 ' : ''}${day.title}</span>
+        <div class="day-tags">${tagHtml}</div>
+        <span class="day-toggle">▾</span>
+      </div>
+      <div class="day-body">
+        <div class="session-grid">
+          <div class="session"><div class="session-label">🌅 Morning</div><div class="session-time">${day.morning.time}</div><div class="session-title">${day.morning.title}</div><div class="session-desc">${day.morning.desc}</div></div>
+          <div class="session"><div class="session-label">☀️ Afternoon</div><div class="session-time">${day.afternoon.time}</div><div class="session-title">${day.afternoon.title}</div><div class="session-desc">${day.afternoon.desc}</div></div>
+          <div class="session"><div class="session-label">🌆 Evening</div><div class="session-time">${day.evening.time}</div><div class="session-title">${day.evening.title}</div><div class="session-desc">${day.evening.desc}</div></div>
+          <div class="session"><div class="session-label">🌙 Night Revision</div><div class="session-time">${day.night.time}</div><div class="session-title">${day.night.title}</div><div class="session-desc">${day.night.desc}</div></div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function toggleDay(d) {
+  const card = document.getElementById('day-' + d);
+  card.classList.toggle('open');
+}
+
+function filterDays(filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.day-card').forEach(card => {
+    if (filter === 'all') { card.style.display = ''; return; }
+    const week = card.dataset.week;
+    const tags = card.dataset.tags;
+    if (filter === 'mock') { card.style.display = tags.includes('mock') ? '' : 'none'; }
+    else { card.style.display = week === filter ? '' : 'none'; }
+  });
+}
+
+function renderQuestions(data, containerId, showDiff) {
+  const container = document.getElementById(containerId);
+  let html = '';
+  data.forEach(cat => {
+    const catId = cat.cat.replace(/\s/g,'_');
+    html += `<div class="q-category" id="qcat-${catId}">
+      <div class="q-cat-header" onclick="toggleCat('qcat-${catId}')">
+        <h3>${cat.cat}</h3>
+        <span class="q-count">${cat.qs.length} questions</span>
+        <span style="color:var(--muted);font-size:16px;">▾</span>
+      </div>
+      <div class="q-body">`;
+    cat.qs.forEach(q => {
+      const diffHtml = showDiff ? `<span class="diff ${q.diff}">${q.diff}</span>` : '';
+      html += `<div class="q-item"><span class="q-num">${q.n}.</span><span class="q-text">${q.q}</span>${diffHtml}</div>`;
+    });
+    html += `</div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+function toggleCat(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function renderRevision() {
+  const container = document.getElementById('revision-days');
+  let html = '';
+  revisionDays.forEach(day => {
+    html += `<div class="rev-day">
+      <div class="rev-day-num"><span>${day.day}</span><span>${day.label}</span></div>
+      <div class="rev-day-content">
+        <h3>${day.title}</h3>
+        <ul>${day.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Initialize
+renderDays();
+renderQuestions(dsaQuestions, 'dsa-questions', true);
+renderQuestions(csQuestions, 'cs-questions', false);
+renderQuestions(mlQuestions, 'ml-questions', false);
+renderRevision();
+</script>
+</body>
+</html>
